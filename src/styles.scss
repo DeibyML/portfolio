@@ -389,3 +389,20 @@ html.has-cursor * {
     animation: none;
   }
 }
+
+/* Printing the page prints the CV (<app-cv>) and nothing else. */
+@media print {
+  @page {
+    margin: 14mm;
+  }
+
+  html,
+  body {
+    background: #fff;
+  }
+
+  body::after,
+  app-root > :not(app-cv) {
+    display: none !important;
+  }
+}

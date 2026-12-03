@@ -46,6 +46,21 @@ export interface EducationEntry {
   degreeKey: TranslationKey;
 }
 
+export interface LanguageFact {
+  nameKey: TranslationKey;
+  levelKey: TranslationKey;
+  /** Spoken-fluency meter, 1–5. */
+  level: number;
+}
+
+/** "2023 - Now", "2020", "2017 - 2019"; `now` is the translated label for a current role. */
+export function formatPeriod(start: number, end: number | null, now: string): string {
+  if (end === null) {
+    return `${start} - ${now}`;
+  }
+  return end === start ? `${start}` : `${start} - ${end}`;
+}
+
 export const PROFILE = {
   name: 'Deiby Montoya',
   fullName: 'Deiby Leandro Montoya López',
@@ -224,6 +239,12 @@ export const EDUCATION: EducationEntry[] = [
   { school: 'U. Jorge Tadeo Lozano · Colombia', years: '2017 - 2020', degreeKey: 'edu.tadeo' },
   { school: 'Fedesoft · Colombia', years: '2018', degreeKey: 'edu.fedesoft' },
   { school: 'SENA · Colombia', years: '2014 - 2016', degreeKey: 'edu.sena' },
+];
+
+export const LANGUAGES: LanguageFact[] = [
+  { nameKey: 'about.langEs', levelKey: 'about.levelEs', level: 5 },
+  { nameKey: 'about.langEn', levelKey: 'about.levelEn', level: 4 },
+  { nameKey: 'about.langFr', levelKey: 'about.levelFr', level: 4 },
 ];
 
 /** Tech ticker shown in the hero marquee; order tells the story of the stack. */

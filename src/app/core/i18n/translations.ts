@@ -130,6 +130,15 @@ const en = {
   'edu.sena': 'Information Systems Analysis & Development',
 
   // Contact / footer
+  // Printable CV
+  'cv.download': 'Download CV',
+  'cv.profile': 'Profile',
+  'cv.experience': 'Experience',
+  'cv.projects': 'Selected projects',
+  'cv.skills': 'Skills',
+  'cv.education': 'Education',
+  'cv.languages': 'Languages',
+
   'contact.label': 'Contact',
   'contact.title': 'Let’s build something that lasts.',
   'contact.body':
@@ -248,6 +257,13 @@ const fr: Record<TranslationKey, string> = {
   'edu.fedesoft': 'Développement fullstack et applications hybrides',
   'edu.sena': 'Analyse et développement de systèmes d’information',
 
+  'cv.download': 'Télécharger le CV',
+  'cv.profile': 'Profil',
+  'cv.experience': 'Expérience',
+  'cv.projects': 'Projets choisis',
+  'cv.skills': 'Compétences',
+  'cv.education': 'Formation',
+  'cv.languages': 'Langues',
   'contact.label': 'Contact',
   'contact.title': 'Construisons quelque chose qui dure.',
   'contact.body':
@@ -364,6 +380,13 @@ const es: Record<TranslationKey, string> = {
   'edu.fedesoft': 'Desarrollo Fullstack y Aplicaciones Híbridas',
   'edu.sena': 'Análisis y Desarrollo de Sistemas de Información',
 
+  'cv.download': 'Descargar CV',
+  'cv.profile': 'Perfil',
+  'cv.experience': 'Experiencia',
+  'cv.projects': 'Proyectos destacados',
+  'cv.skills': 'Habilidades',
+  'cv.education': 'Formación',
+  'cv.languages': 'Idiomas',
   'contact.label': 'Contacto',
   'contact.title': 'Construyamos algo que perdure.',
   'contact.body':

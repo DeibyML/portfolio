@@ -9,12 +9,13 @@ import { Hero } from './sections/hero/hero';
 import { Projects } from './sections/projects/projects';
 import { Skills } from './sections/skills/skills';
 import { Cursor } from './shared/cursor';
+import { Cv } from './features/cv/cv';
 
 /** Single-page shell: fixed header, storytelling sections, footer. */
 @Component({
   selector: 'app-root',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [Header, Hero, About, Experience, Projects, Skills, Contact, Footer, Cursor],
+  imports: [Header, Hero, About, Experience, Projects, Skills, Contact, Footer, Cursor, Cv],
   template: `
     <a class="skip-link" href="#main">{{ i18n.t('a11y.skip') }}</a>
     <app-header />
@@ -28,6 +29,7 @@ import { Cursor } from './shared/cursor';
     </main>
     <app-footer />
     <app-cursor />
+    <app-cv />
   `,
 })
 export class App {

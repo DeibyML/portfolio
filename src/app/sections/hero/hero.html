@@ -22,6 +22,9 @@
     <div class="ctas">
       <a class="btn solid" href="#projects" appMagnetic>{{ i18n.t('hero.ctaProjects') }}</a>
       <a class="btn ghost" href="#contact" appMagnetic>{{ i18n.t('hero.ctaContact') }}</a>
+      <button type="button" class="btn ghost" (click)="printCv()" appMagnetic>
+        <span aria-hidden="true">↓</span> {{ i18n.t('cv.download') }}
+      </button>
     </div>
   </div>
 
