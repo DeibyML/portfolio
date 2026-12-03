@@ -17,12 +17,18 @@ describe('sanitizeChatRequest', () => {
     expect(sanitizeChatRequest({ lang: 'de', messages: [user('hi')] })).toBeNull();
     expect(sanitizeChatRequest({ lang: 'en', messages: [] })).toBeNull();
     expect(sanitizeChatRequest({ lang: 'en', messages: 'hi' })).toBeNull();
-    expect(sanitizeChatRequest({ lang: 'en', messages: [{ role: 'system', content: 'x' }] })).toBeNull();
-    expect(sanitizeChatRequest({ lang: 'en', messages: [{ role: 'user', content: 42 }] })).toBeNull();
+    expect(
+      sanitizeChatRequest({ lang: 'en', messages: [{ role: 'system', content: 'x' }] }),
+    ).toBeNull();
+    expect(
+      sanitizeChatRequest({ lang: 'en', messages: [{ role: 'user', content: 42 }] }),
+    ).toBeNull();
   });
 
   it('requires the last message to be a non-blank user turn', () => {
-    expect(sanitizeChatRequest({ lang: 'en', messages: [user('hi'), assistant('hello')] })).toBeNull();
+    expect(
+      sanitizeChatRequest({ lang: 'en', messages: [user('hi'), assistant('hello')] }),
+    ).toBeNull();
     expect(sanitizeChatRequest({ lang: 'en', messages: [user('   ')] })).toBeNull();
   });
 

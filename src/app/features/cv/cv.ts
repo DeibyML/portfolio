@@ -81,7 +81,8 @@ const bare = (url: string) => url.replace(/^https?:\/\//, '');
         <h2>{{ i18n.t('cv.education') }}</h2>
         @for (entry of education; track entry.school) {
           <p>
-            <strong>{{ i18n.t(entry.degreeKey) }}</strong><br />
+            <strong>{{ i18n.t(entry.degreeKey) }}</strong
+            ><br />
             <span class="meta">{{ entry.school }} · {{ entry.years }}</span>
           </p>
         }

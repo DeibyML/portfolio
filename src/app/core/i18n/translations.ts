@@ -134,6 +134,21 @@ const en = {
   'edu.sena': 'Information Systems Analysis & Development',
 
   // Contact / footer
+  // Ask my AI
+  'chat.open': 'Ask my AI',
+  'chat.title': 'Ask about Deiby',
+  'chat.intro':
+    'I’m an AI assistant that only knows what’s on this site. Ask me about Deiby’s experience, skills or projects.',
+  'chat.placeholder': 'Ask a question…',
+  'chat.send': 'Send',
+  'chat.close': 'Close chat',
+  'chat.disclaimer': 'AI-generated answers. Prefer a human?',
+  'chat.email': 'Email Deiby',
+  'chat.offline': 'I’m offline right now. The fastest way to reach Deiby is email.',
+  'chat.q1': 'What is Deiby working on right now?',
+  'chat.q2': 'What is his experience with Angular and .NET?',
+  'chat.q3': 'Is he open to new roles?',
+
   // Printable CV
   'cv.download': 'Download CV',
   'cv.profile': 'Profile',
@@ -191,7 +206,8 @@ const fr: Record<TranslationKey, string> = {
   'about.factsEducation': 'Formation',
   'about.factsNow': 'En ce moment',
   'about.now1': 'Je construis LangGrade, un coach IA pour les examens de langue canadiens.',
-  'about.now2': 'J’applique l’IA à de vrais flux de travail : moins de clics, moins de tâches répétitives.',
+  'about.now2':
+    'J’applique l’IA à de vrais flux de travail : moins de clics, moins de tâches répétitives.',
   'about.now3': 'Je perfectionne mon français vers le niveau C1.',
   'about.langEn': 'Anglais',
   'about.langFr': 'Français',
@@ -265,6 +281,20 @@ const fr: Record<TranslationKey, string> = {
   'edu.fedesoft': 'Développement fullstack et applications hybrides',
   'edu.sena': 'Analyse et développement de systèmes d’information',
 
+  'chat.open': 'Demandez à mon IA',
+  'chat.title': 'Questions sur Deiby',
+  'chat.intro':
+    'Je suis un assistant IA qui ne connaît que ce site. Posez-moi vos questions sur l’expérience, les compétences ou les projets de Deiby.',
+  'chat.placeholder': 'Posez une question…',
+  'chat.send': 'Envoyer',
+  'chat.close': 'Fermer le chat',
+  'chat.disclaimer': 'Réponses générées par IA. Vous préférez un humain ?',
+  'chat.email': 'Écrire à Deiby',
+  'chat.offline':
+    'Je suis hors ligne pour le moment. Le plus rapide pour joindre Deiby, c’est l’e-mail.',
+  'chat.q1': 'Sur quoi Deiby travaille-t-il en ce moment ?',
+  'chat.q2': 'Quelle est son expérience avec Angular et .NET ?',
+  'chat.q3': 'Est-il ouvert à de nouveaux postes ?',
   'cv.download': 'Télécharger le CV',
   'cv.profile': 'Profil',
   'cv.experience': 'Expérience',
@@ -392,6 +422,20 @@ const es: Record<TranslationKey, string> = {
   'edu.fedesoft': 'Desarrollo Fullstack y Aplicaciones Híbridas',
   'edu.sena': 'Análisis y Desarrollo de Sistemas de Información',
 
+  'chat.open': 'Pregúntale a mi IA',
+  'chat.title': 'Pregunta sobre Deiby',
+  'chat.intro':
+    'Soy un asistente de IA que solo conoce lo que hay en este sitio. Pregúntame por la experiencia, habilidades o proyectos de Deiby.',
+  'chat.placeholder': 'Escribe una pregunta…',
+  'chat.send': 'Enviar',
+  'chat.close': 'Cerrar chat',
+  'chat.disclaimer': 'Respuestas generadas por IA. ¿Prefieres a una persona?',
+  'chat.email': 'Escribir a Deiby',
+  'chat.offline':
+    'Ahora mismo estoy sin conexión. La forma más rápida de contactar a Deiby es por email.',
+  'chat.q1': '¿En qué está trabajando Deiby ahora?',
+  'chat.q2': '¿Qué experiencia tiene con Angular y .NET?',
+  'chat.q3': '¿Está abierto a nuevos roles?',
   'cv.download': 'Descargar CV',
   'cv.profile': 'Perfil',
   'cv.experience': 'Experiencia',
