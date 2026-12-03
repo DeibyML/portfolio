@@ -10,7 +10,8 @@ import { SITE_URL } from '../src/app/data/site.ts';
 
 const LOCALES = { en: 'en_CA', fr: 'fr_CA', es: 'es_CO' };
 const pagePath = (lang) => (lang === 'en' ? '/' : `/${lang}/`);
-const escapeAttr = (s) => s.replaceAll('&', '&amp;').replaceAll('"', '&quot;').replaceAll('<', '&lt;');
+const escapeAttr = (s) =>
+  s.replaceAll('&', '&amp;').replaceAll('"', '&quot;').replaceAll('<', '&lt;');
 
 /** Returns `html` with every language-dependent head tag set for `lang`. */
 export function localizeHead(html, lang) {
