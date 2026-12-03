@@ -38,7 +38,7 @@ const en = {
   'hero.role': 'Senior Fullstack Software Engineer',
   'hero.intro':
     'I design and ship web products end to end, lead technical decisions, and explore practical AI applications that make software more efficient.',
-  'hero.ctaProjects': 'Selected work',
+  'hero.ctaProjects': 'See my projects',
   'hero.ctaContact': 'Get in touch',
   'hero.scroll': 'Scroll',
 
@@ -176,7 +176,7 @@ const fr: Record<TranslationKey, string> = {
   'hero.role': 'Ingénieur logiciel fullstack senior',
   'hero.intro':
     'Je conçois et livre des produits web de bout en bout, je pilote les décisions techniques et j’explore des applications concrètes de l’IA pour rendre les logiciels plus efficaces.',
-  'hero.ctaProjects': 'Travaux choisis',
+  'hero.ctaProjects': 'Voir mes projets',
   'hero.ctaContact': 'Me contacter',
   'hero.scroll': 'Défiler',
 
@@ -303,7 +303,7 @@ const es: Record<TranslationKey, string> = {
   'hero.role': 'Ingeniero de software fullstack senior',
   'hero.intro':
     'Diseño y entrego productos web de principio a fin, lidero decisiones técnicas y exploro aplicaciones prácticas de la IA para hacer el software más eficiente.',
-  'hero.ctaProjects': 'Trabajo seleccionado',
+  'hero.ctaProjects': 'Ver mis proyectos',
   'hero.ctaContact': 'Hablemos',
   'hero.scroll': 'Desliza',
 
