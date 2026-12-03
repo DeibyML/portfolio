@@ -10,6 +10,17 @@
       </div>
 
       <aside class="facts" [appReveal]="150">
+        <div class="fact now">
+          <h3 class="mono">
+            <span class="pulse" aria-hidden="true"></span>{{ i18n.t('about.factsNow') }}
+          </h3>
+          <ul>
+            <li>{{ i18n.t('about.now1') }}</li>
+            <li>{{ i18n.t('about.now2') }}</li>
+            <li>{{ i18n.t('about.now3') }}</li>
+          </ul>
+        </div>
+
         <div class="fact">
           <h3 class="mono">{{ i18n.t('about.factsLocation') }}</h3>
           <p class="value">{{ i18n.t('hero.location') }}</p>
