@@ -38,3 +38,22 @@ window.IntersectionObserver ??= class {
     return [];
   }
 };
+
+// Node 25+ ships its own `localStorage` global (undefined without
+// --localstorage-file), which shadows jsdom's. Fall back to an in-memory one.
+if (!globalThis.localStorage) {
+  const data = new Map<string, string>();
+  Object.defineProperty(globalThis, 'localStorage', {
+    configurable: true,
+    value: {
+      get length() {
+        return data.size;
+      },
+      clear: () => data.clear(),
+      getItem: (key: string) => data.get(key) ?? null,
+      key: (i: number) => [...data.keys()][i] ?? null,
+      removeItem: (key: string) => void data.delete(key),
+      setItem: (key: string, value: string) => void data.set(key, String(value)),
+    } satisfies Storage,
+  });
+}

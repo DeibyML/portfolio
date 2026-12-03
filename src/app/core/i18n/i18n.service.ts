@@ -44,6 +44,10 @@ export class I18nService {
     effect(() => {
       const lang = this.lang();
       document.documentElement.lang = lang;
+      document.title = this.t('meta.title');
+      document
+        .querySelector('meta[name="description"]')
+        ?.setAttribute('content', this.t('meta.description'));
       localStorage.setItem(STORAGE_KEY, lang);
     });
   }

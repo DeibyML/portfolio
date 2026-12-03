@@ -14,6 +14,11 @@ export type Lang = (typeof LANGS)[number];
 
 const en = {
   // Accessibility / chrome
+  // Document head (title, description, social previews)
+  'meta.title': 'Deiby Montoya | Senior Fullstack Software Engineer',
+  'meta.description':
+    'Senior fullstack software engineer in Toronto, Canada. Angular, .NET and practical AI, with nearly a decade of shipping products end to end.',
+
   'a11y.skip': 'Skip to content',
   'a11y.mainNav': 'Main navigation',
   'a11y.menu': 'Menu',
@@ -138,6 +143,9 @@ const en = {
 export type TranslationKey = keyof typeof en;
 
 const fr: Record<TranslationKey, string> = {
+  'meta.title': 'Deiby Montoya | Ingénieur logiciel fullstack senior',
+  'meta.description':
+    'Ingénieur logiciel fullstack senior à Toronto, Canada. Angular, .NET et IA appliquée, avec près de dix ans à livrer des produits de bout en bout.',
   'a11y.skip': 'Aller au contenu',
   'a11y.mainNav': 'Navigation principale',
   'a11y.menu': 'Menu',
@@ -251,6 +259,9 @@ const fr: Record<TranslationKey, string> = {
 };
 
 const es: Record<TranslationKey, string> = {
+  'meta.title': 'Deiby Montoya | Ingeniero de software fullstack senior',
+  'meta.description':
+    'Ingeniero de software fullstack senior en Toronto, Canadá. Angular, .NET e IA aplicada, con casi una década llevando productos de principio a fin.',
   'a11y.skip': 'Saltar al contenido',
   'a11y.mainNav': 'Navegación principal',
   'a11y.menu': 'Menú',
