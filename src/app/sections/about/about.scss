@@ -123,3 +123,23 @@
     }
   }
 }
+
+.now .pulse {
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  margin-right: 0.5rem;
+  border-radius: 50%;
+  background: var(--copper);
+
+  @media (prefers-reduced-motion: no-preference) {
+    animation: pulse 2s ease-in-out infinite;
+  }
+}
+
+@keyframes pulse {
+  50% {
+    box-shadow: 0 0 0 6px rgba(var(--copper-rgb), 0);
+    opacity: 0.6;
+  }
+}

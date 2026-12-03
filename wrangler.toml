@@ -1,8 +1,14 @@
-# Cloudflare Worker "portfolio": serves the Angular build as static assets.
-# Workers Builds runs the build command then `npx wrangler deploy` on every push.
+# Cloudflare Worker "portfolio": static Angular build + the /api/chat endpoint.
+# Workers Builds runs `npm run build` then `npx wrangler deploy` on every push.
 name = "portfolio"
+main = "worker/index.ts"
 compatibility_date = "2026-12-01"
 
 [assets]
 directory = "./dist/portfolio/browser"
+binding = "ASSETS"
 not_found_handling = "single-page-application"
+run_worker_first = ["/api/*"]
+
+[ai]
+binding = "AI"

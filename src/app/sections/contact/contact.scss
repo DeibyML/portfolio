@@ -99,11 +99,20 @@
   margin-top: 3rem;
   color: var(--cream-dim);
 
-  a {
+  a,
+  .cv {
     transition: color 0.25s;
 
     &:hover {
       color: var(--copper);
     }
   }
+}
+
+.cv {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  cursor: pointer;
 }

@@ -7,26 +7,34 @@ Personal portfolio built with **Angular 21** (standalone components, signals, zo
 - **Angular 21, one runtime dependency: `three`.** It renders the hero's wireframe piece and is dynamically imported only on WebGL-capable devices, so it ships as a lazy chunk and never weighs on the initial bundle. Everything else — i18n, scroll reveals, particles, the skills constellation, custom cursor, magnetism, tilt — is hand-rolled with signals, canvas 2D, `IntersectionObserver` and CSS.
 - **One shared rAF loop** (`MotionService`) drives every animated piece outside Angular change detection; each canvas pauses when off screen, and the whole motion layer degrades cleanly on mobile, coarse pointers and `prefers-reduced-motion`.
 - **Runtime i18n (EN / FR / ES).** English keys define the `TranslationKey` type, so a missing translation in any language is a compile error. The language preference persists in `localStorage`.
-- **No router.** Single page, in-page anchors; keeps the bundle at ~48 kB transferred.
+- **No router.** Single page, in-page anchors; the initial bundle stays around 66 kB transferred. The chat panel and command palette are `@defer` chunks (~3 kB each) that load on first use.
+- **Self-hosted fonts** (`public/fonts`, latin + latin-ext): no third-party requests on load.
 
 ## Getting started
 
 ```bash
 npm install
-npm start          # dev server on http://localhost:4200
-npm test           # vitest unit tests
-npm run build      # production build into dist/portfolio
+npm start          # Angular dev server on http://localhost:4200 (no /api/chat)
+npm test           # vitest unit tests + node --test for the build scripts
+npm run build      # production build into dist/portfolio/browser (+ fr/, es/ heads)
+npm run dev:worker # after a build: the real Worker on http://localhost:8787, chat included
 ```
+
+`npm run dev:worker` serves the last build and calls Workers AI for real (it uses the account's quota and needs `npx wrangler login` once).
 
 ## Project structure
 
 ```
 src/app/
-├── core/i18n/        # translations.ts (EN/FR/ES dictionaries) + I18nService
-├── data/profile.ts   # ALL content: experience, projects, skills, education
-├── layout/           # header (nav + language switcher), footer
-├── sections/         # hero, about, experience, projects, skills, contact
-└── shared/           # reveal directive, language switcher
+├── core/              # i18n (translations.ts + I18nService), theme, UiState (chat/palette open state)
+├── data/profile.ts    # ALL content: experience, projects, skills, education, languages
+├── data/site.ts       # SITE_URL (import-free so build scripts can read it)
+├── features/          # chat (panel, launcher, shared protocol), palette (⌘K), cv (print-only résumé)
+├── layout/            # header (nav, ⌘K chip, language switcher), footer
+├── sections/          # hero, about, experience, projects, skills, contact
+└── shared/            # reveal, magnetic, tilt, scroll/print helpers
+worker/index.ts        # Cloudflare Worker: POST /api/chat, everything else → static assets
+scripts/               # postbuild.mjs (per-language heads), og-template.html (social image source)
 ```
 
 ## Theming
@@ -47,34 +55,23 @@ Every background, border, glow and hover state is computed from these via `rgb()
 - **Copy** (any visible sentence): edit `src/app/core/i18n/translations.ts` in all three languages — the compiler flags anything you miss.
 - **Adding a language:** add its code to `LANGS`, provide a dictionary typed `Record<TranslationKey, string>`, done.
 
-## Deploy
+## Deploy (Cloudflare Workers)
 
-Static output — any host works (Netlify, Vercel, Cloudflare Pages, GitHub Pages). Publish directory: `dist/portfolio/browser`.
+Live at **https://portfolio.deiby-sk.workers.dev**. The repo is connected to the Cloudflare Worker `portfolio` (Workers Builds): every push to `main` runs `npm run build` and `npx wrangler deploy`. `wrangler.toml` holds everything else:
 
-For GitHub Pages under a subpath, build with `ng build --base-href /<repo-name>/`.
-The live language URLs are `/portfolio/` for English, `/portfolio/fr` for French and `/portfolio/es` for Spanish. The GitHub Pages workflow publishes a `404.html` fallback so shared language URLs load the app directly.
+- `[assets]` serves `dist/portfolio/browser`, with a single-page-app fallback so `/fr` and `/es` load directly.
+- `worker/index.ts` only handles `/api/*` (`run_worker_first`): `POST /api/chat` streams a Workers AI answer grounded in `profile.ts` + `translations.ts` (same files the site renders, so the chat never drifts from the page).
+- `[ai] binding = "AI"`: no API key; the free Workers AI quota is the only limit. When it runs out, the chat shows an "email me" fallback.
 
-## Publishing on a custom domain (cheap)
+`SITE_URL` in `src/app/data/site.ts` feeds canonical, hreflang, Open Graph and the CV. Change it when a custom domain is attached.
 
-The site is fully static, so hosting is free; the only cost is the domain (~US$10-12/year). Recommended setup: **Cloudflare Pages** (free unlimited bandwidth, global CDN, automatic HTTPS).
+### Custom domain
 
-1. **Push the repo to GitHub:**
+Buy a domain (Cloudflare Registrar sells at cost), then Worker → Settings → Domains & Routes → Add custom domain. Update `SITE_URL` and the URLs in `src/index.html`, and regenerate `public/og.png` from `scripts/og-template.html` if the footer URL should change.
 
-   ```bash
-   git remote add origin https://github.com/DeibyML/portfolio.git
-   git push -u origin main
-   ```
+## Recruiter features
 
-2. **Buy the domain** at Cloudflare Registrar (at-cost pricing, no renewal markup) or Porkbun / Namecheap.
-
-3. **Create the Pages project:** Cloudflare dashboard → Workers & Pages → Create → Pages → Connect to Git → pick this repo, then:
-   - Build command: `npm run build`
-   - Output directory: `dist/portfolio/browser`
-
-4. **Attach the domain:** in the Pages project → Custom domains → add `yourdomain.com`. If the domain lives on Cloudflare, DNS and the HTTPS certificate configure themselves in minutes.
-
-5. From then on, **every `git push` deploys automatically**. No servers, no maintenance.
-
-Want to try before buying a domain? Step 3 already gives you a free `*.pages.dev` URL.
-
-There is no Angular router in this app. Language paths use the History API; the GitHub Pages workflow provides the direct-load fallback. If you ever add more SPA routes on Cloudflare Pages, create a `_redirects` file containing `/* /index.html 200`.
+- **Printable CV:** "Download CV" (or ⌘P) prints `<app-cv>`, a résumé built from the same data in the current language. Save as PDF from the print dialog.
+- **Ask my AI:** floating chat, loaded on first open (`@defer`).
+- **Command palette:** ⌘K / Ctrl+K.
+- **Per-language head:** `scripts/postbuild.mjs` writes `fr/index.html` and `es/index.html` with translated title, description, Open Graph, canonical and hreflang, so link previews are right in every language.

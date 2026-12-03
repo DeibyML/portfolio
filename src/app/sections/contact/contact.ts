@@ -3,6 +3,7 @@ import { I18nService } from '../../core/i18n/i18n.service';
 import { PROFILE } from '../../data/profile';
 import { MagneticDirective } from '../../shared/magnetic.directive';
 import { Particles } from '../../shared/particles';
+import { printCv } from '../../shared/print-cv';
 import { RevealDirective } from '../../shared/reveal.directive';
 import { SectionHeading } from '../../shared/section-heading';
 
@@ -16,4 +17,5 @@ import { SectionHeading } from '../../shared/section-heading';
 export class Contact {
   protected readonly i18n = inject(I18nService);
   protected readonly profile = PROFILE;
+  protected readonly printCv = printCv;
 }

@@ -1,7 +1,9 @@
 import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core';
 import { I18nService } from '../../core/i18n/i18n.service';
 import { TranslationKey } from '../../core/i18n/translations';
+import { UiState } from '../../core/ui-state';
 import { LangSwitcher } from '../../shared/lang-switcher';
+import { scrollToSection } from '../../shared/scroll-to';
 import { ThemeToggle } from '../../shared/theme-toggle';
 
 interface NavItem {
@@ -23,6 +25,8 @@ interface NavItem {
 })
 export class Header {
   protected readonly i18n = inject(I18nService);
+  protected readonly ui = inject(UiState);
+  protected readonly shortcut = /Mac|iP(hone|ad)/.test(navigator.userAgent) ? '⌘K' : 'Ctrl K';
 
   /** Solidifies the header background once the hero starts scrolling away. */
   protected readonly scrolled = signal(false);
@@ -59,8 +63,7 @@ export class Header {
     const item = /^[1-5]$/.test(event.key) ? this.nav[Number(event.key) - 1] : undefined;
     if (item) {
       this.closeMenu();
-      const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      document.querySelector(item.href)?.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth' });
+      scrollToSection(item.href);
     }
   }
 

@@ -1,5 +1,6 @@
 import { TestBed } from '@angular/core/testing';
 import { I18nService } from './i18n.service';
+import { TRANSLATIONS } from './translations';
 
 describe('I18nService URL language', () => {
   let base: HTMLBaseElement;
@@ -34,5 +35,18 @@ describe('I18nService URL language', () => {
 
     service.setLang('en');
     expect(location.pathname).toBe('/portfolio/');
+  });
+
+  it('translates the document title and description with the language', () => {
+    const meta = document.head.appendChild(document.createElement('meta'));
+    meta.name = 'description';
+    const service = TestBed.inject(I18nService);
+
+    service.setLang('fr');
+    TestBed.tick();
+
+    expect(document.title).toBe(TRANSLATIONS.fr['meta.title']);
+    expect(meta.content).toBe(TRANSLATIONS.fr['meta.description']);
+    meta.remove();
   });
 });

@@ -33,6 +33,11 @@
         <li>
           <a [href]="'mailto:' + profile.email">{{ profile.email }}</a>
         </li>
+        <li>
+          <button type="button" class="cv mono" (click)="printCv()">
+            {{ i18n.t('cv.download') }} ↓
+          </button>
+        </li>
       </ul>
     </div>
   </div>

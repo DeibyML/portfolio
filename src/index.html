@@ -6,25 +6,28 @@
     <base href="/" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <!-- SEO -->
-    <meta
-      name="description"
-      content="Deiby Montoya is a senior fullstack software engineer in Toronto, Canada, building products with Angular and .NET for nearly a decade."
-    />
+    <!-- SEO (scripts/postbuild.mjs rewrites these per language into fr/ and es/) -->
+    <meta name="description" content="Senior fullstack software engineer in Toronto, Canada. Angular, .NET and practical AI, with nearly a decade of shipping products end to end." />
     <meta name="author" content="Deiby Montoya" />
     <meta name="theme-color" content="#0e0c09" />
+    <link rel="canonical" href="https://portfolio.deiby-sk.workers.dev/" />
+    <link rel="alternate" hreflang="en" href="https://portfolio.deiby-sk.workers.dev/" />
+    <link rel="alternate" hreflang="fr" href="https://portfolio.deiby-sk.workers.dev/fr/" />
+    <link rel="alternate" hreflang="es" href="https://portfolio.deiby-sk.workers.dev/es/" />
+    <link rel="alternate" hreflang="x-default" href="https://portfolio.deiby-sk.workers.dev/" />
 
     <!-- Open Graph / social cards -->
     <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://portfolio.deiby-sk.workers.dev/" />
     <meta property="og:title" content="Deiby Montoya | Senior Fullstack Software Engineer" />
-    <meta
-      property="og:description"
-      content="Senior fullstack software engineer in Toronto, Canada. Angular, .NET, and nearly a decade of shipping products end to end."
-    />
+    <meta property="og:description" content="Senior fullstack software engineer in Toronto, Canada. Angular, .NET and practical AI, with nearly a decade of shipping products end to end." />
     <meta property="og:locale" content="en_CA" />
     <meta property="og:locale:alternate" content="fr_CA" />
     <meta property="og:locale:alternate" content="es_CO" />
-    <meta name="twitter:card" content="summary" />
+    <meta property="og:image" content="https://portfolio.deiby-sk.workers.dev/og.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
 
     <!-- Structured data for search engines -->
     <script type="application/ld+json">
@@ -32,6 +35,7 @@
         "@context": "https://schema.org",
         "@type": "Person",
         "name": "Deiby Montoya",
+        "url": "https://portfolio.deiby-sk.workers.dev/",
         "jobTitle": "Senior Software Developer",
         "worksFor": { "@type": "Organization", "name": "TripArc" },
         "address": {
@@ -47,13 +51,8 @@
 
     <link rel="icon" type="image/svg+xml" href="assets/dm-mark.svg" />
 
-    <!-- Typography: Fraunces (display serif) + Archivo (body) + JetBrains Mono (technical labels) -->
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..650;1,9..144,300..650&family=Archivo:wght@300..700&family=JetBrains+Mono:wght@400;500&display=swap"
-    />
+    <!-- Typography: Fraunces (display serif) + Archivo (body) + JetBrains Mono, self-hosted in /fonts -->
+    <link rel="preload" href="/fonts/fraunces-normal-latin.woff2" as="font" type="font/woff2" crossorigin />
   </head>
   <body>
     <app-root></app-root>

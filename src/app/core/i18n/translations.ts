@@ -14,6 +14,11 @@ export type Lang = (typeof LANGS)[number];
 
 const en = {
   // Accessibility / chrome
+  // Document head (title, description, social previews)
+  'meta.title': 'Deiby Montoya | Senior Fullstack Software Engineer',
+  'meta.description':
+    'Senior fullstack software engineer in Toronto, Canada. Angular, .NET and practical AI, with nearly a decade of shipping products end to end.',
+
   'a11y.skip': 'Skip to content',
   'a11y.mainNav': 'Main navigation',
   'a11y.menu': 'Menu',
@@ -33,7 +38,7 @@ const en = {
   'hero.role': 'Senior Fullstack Software Engineer',
   'hero.intro':
     'I design and ship web products end to end, lead technical decisions, and explore practical AI applications that make software more efficient.',
-  'hero.ctaProjects': 'Selected work',
+  'hero.ctaProjects': 'See my projects',
   'hero.ctaContact': 'Get in touch',
   'hero.scroll': 'Scroll',
 
@@ -47,6 +52,10 @@ const en = {
   'about.factsLocation': 'Based in',
   'about.factsLanguages': 'Languages',
   'about.factsEducation': 'Education',
+  'about.factsNow': 'Now',
+  'about.now1': 'Building LangGrade, an AI coach for Canadian language exams.',
+  'about.now2': 'Applying AI to real workflows: fewer clicks, less repetitive work.',
+  'about.now3': 'Sharpening my French toward C1.',
   'about.langEn': 'English',
   'about.langFr': 'French',
   'about.langEs': 'Spanish',
@@ -125,6 +134,46 @@ const en = {
   'edu.sena': 'Information Systems Analysis & Development',
 
   // Contact / footer
+  // Ask my AI
+  'chat.open': 'Ask my AI',
+  'chat.title': 'Ask about Deiby',
+  'chat.intro':
+    'I’m an AI assistant that only knows what’s on this site. Ask me about Deiby’s experience, skills or projects.',
+  'chat.placeholder': 'Ask a question…',
+  'chat.send': 'Send',
+  'chat.close': 'Close chat',
+  'chat.disclaimer': 'AI-generated answers. Prefer a human?',
+  'chat.email': 'Email Deiby',
+  'chat.offline': 'I’m offline right now. The fastest way to reach Deiby is email.',
+  'chat.q1': 'What is Deiby working on right now?',
+  'chat.q2': 'What is his experience with Angular and .NET?',
+  'chat.q3': 'Is he open to new roles?',
+
+  // Command palette (⌘K)
+  'palette.open': 'Open command palette',
+  'palette.placeholder': 'Type a command or search…',
+  'palette.empty': 'No results',
+  'palette.goTo': 'Go to',
+  'palette.langEn': 'Switch to English',
+  'palette.langFr': 'Switch to French',
+  'palette.langEs': 'Switch to Spanish',
+  'palette.theme': 'Toggle light / dark theme',
+  'palette.copyEmail': 'Copy email address',
+  'palette.copied': 'Copied!',
+  'palette.github': 'Open GitHub',
+  'palette.linkedin': 'Open LinkedIn',
+  'palette.langgrade': 'Visit LangGrade',
+  'palette.calendly': 'Book a call',
+
+  // Printable CV
+  'cv.download': 'Download CV',
+  'cv.profile': 'Profile',
+  'cv.experience': 'Experience',
+  'cv.projects': 'Selected projects',
+  'cv.skills': 'Skills',
+  'cv.education': 'Education',
+  'cv.languages': 'Languages',
+
   'contact.label': 'Contact',
   'contact.title': 'Let’s build something that lasts.',
   'contact.body':
@@ -138,6 +187,9 @@ const en = {
 export type TranslationKey = keyof typeof en;
 
 const fr: Record<TranslationKey, string> = {
+  'meta.title': 'Deiby Montoya | Ingénieur logiciel fullstack senior',
+  'meta.description':
+    'Ingénieur logiciel fullstack senior à Toronto, Canada. Angular, .NET et IA appliquée, avec près de dix ans à livrer des produits de bout en bout.',
   'a11y.skip': 'Aller au contenu',
   'a11y.mainNav': 'Navigation principale',
   'a11y.menu': 'Menu',
@@ -155,7 +207,7 @@ const fr: Record<TranslationKey, string> = {
   'hero.role': 'Ingénieur logiciel fullstack senior',
   'hero.intro':
     'Je conçois et livre des produits web de bout en bout, je pilote les décisions techniques et j’explore des applications concrètes de l’IA pour rendre les logiciels plus efficaces.',
-  'hero.ctaProjects': 'Travaux choisis',
+  'hero.ctaProjects': 'Voir mes projets',
   'hero.ctaContact': 'Me contacter',
   'hero.scroll': 'Défiler',
 
@@ -168,6 +220,11 @@ const fr: Record<TranslationKey, string> = {
   'about.factsLocation': 'Basé à',
   'about.factsLanguages': 'Langues',
   'about.factsEducation': 'Formation',
+  'about.factsNow': 'En ce moment',
+  'about.now1': 'Je construis LangGrade, un coach IA pour les examens de langue canadiens.',
+  'about.now2':
+    'J’applique l’IA à de vrais flux de travail : moins de clics, moins de tâches répétitives.',
+  'about.now3': 'Je perfectionne mon français vers le niveau C1.',
   'about.langEn': 'Anglais',
   'about.langFr': 'Français',
   'about.langEs': 'Espagnol',
@@ -240,6 +297,41 @@ const fr: Record<TranslationKey, string> = {
   'edu.fedesoft': 'Développement fullstack et applications hybrides',
   'edu.sena': 'Analyse et développement de systèmes d’information',
 
+  'chat.open': 'Demandez à mon IA',
+  'chat.title': 'Questions sur Deiby',
+  'chat.intro':
+    'Je suis un assistant IA qui ne connaît que ce site. Posez-moi vos questions sur l’expérience, les compétences ou les projets de Deiby.',
+  'chat.placeholder': 'Posez une question…',
+  'chat.send': 'Envoyer',
+  'chat.close': 'Fermer le chat',
+  'chat.disclaimer': 'Réponses générées par IA. Vous préférez un humain ?',
+  'chat.email': 'Écrire à Deiby',
+  'chat.offline':
+    'Je suis hors ligne pour le moment. Le plus rapide pour joindre Deiby, c’est l’e-mail.',
+  'chat.q1': 'Sur quoi Deiby travaille-t-il en ce moment ?',
+  'chat.q2': 'Quelle est son expérience avec Angular et .NET ?',
+  'chat.q3': 'Est-il ouvert à de nouveaux postes ?',
+  'palette.open': 'Ouvrir la palette de commandes',
+  'palette.placeholder': 'Tapez une commande ou cherchez…',
+  'palette.empty': 'Aucun résultat',
+  'palette.goTo': 'Aller à',
+  'palette.langEn': 'Passer en anglais',
+  'palette.langFr': 'Passer en français',
+  'palette.langEs': 'Passer en espagnol',
+  'palette.theme': 'Basculer thème clair / sombre',
+  'palette.copyEmail': 'Copier l’adresse e-mail',
+  'palette.copied': 'Copié !',
+  'palette.github': 'Ouvrir GitHub',
+  'palette.linkedin': 'Ouvrir LinkedIn',
+  'palette.langgrade': 'Visiter LangGrade',
+  'palette.calendly': 'Réserver un appel',
+  'cv.download': 'Télécharger le CV',
+  'cv.profile': 'Profil',
+  'cv.experience': 'Expérience',
+  'cv.projects': 'Projets choisis',
+  'cv.skills': 'Compétences',
+  'cv.education': 'Formation',
+  'cv.languages': 'Langues',
   'contact.label': 'Contact',
   'contact.title': 'Construisons quelque chose qui dure.',
   'contact.body':
@@ -251,6 +343,9 @@ const fr: Record<TranslationKey, string> = {
 };
 
 const es: Record<TranslationKey, string> = {
+  'meta.title': 'Deiby Montoya | Ingeniero de software fullstack senior',
+  'meta.description':
+    'Ingeniero de software fullstack senior en Toronto, Canadá. Angular, .NET e IA aplicada, con casi una década llevando productos de principio a fin.',
   'a11y.skip': 'Saltar al contenido',
   'a11y.mainNav': 'Navegación principal',
   'a11y.menu': 'Menú',
@@ -268,7 +363,7 @@ const es: Record<TranslationKey, string> = {
   'hero.role': 'Ingeniero de software fullstack senior',
   'hero.intro':
     'Diseño y entrego productos web de principio a fin, lidero decisiones técnicas y exploro aplicaciones prácticas de la IA para hacer el software más eficiente.',
-  'hero.ctaProjects': 'Trabajo seleccionado',
+  'hero.ctaProjects': 'Ver mis proyectos',
   'hero.ctaContact': 'Hablemos',
   'hero.scroll': 'Desliza',
 
@@ -281,6 +376,10 @@ const es: Record<TranslationKey, string> = {
   'about.factsLocation': 'Ubicado en',
   'about.factsLanguages': 'Idiomas',
   'about.factsEducation': 'Formación',
+  'about.factsNow': 'Ahora',
+  'about.now1': 'Construyendo LangGrade, un coach con IA para los exámenes de idiomas de Canadá.',
+  'about.now2': 'Aplicando IA a flujos de trabajo reales: menos clics, menos tareas repetitivas.',
+  'about.now3': 'Llevando mi francés hacia el nivel C1.',
   'about.langEn': 'Inglés',
   'about.langFr': 'Francés',
   'about.langEs': 'Español',
@@ -353,6 +452,41 @@ const es: Record<TranslationKey, string> = {
   'edu.fedesoft': 'Desarrollo Fullstack y Aplicaciones Híbridas',
   'edu.sena': 'Análisis y Desarrollo de Sistemas de Información',
 
+  'chat.open': 'Pregúntale a mi IA',
+  'chat.title': 'Pregunta sobre Deiby',
+  'chat.intro':
+    'Soy un asistente de IA que solo conoce lo que hay en este sitio. Pregúntame por la experiencia, habilidades o proyectos de Deiby.',
+  'chat.placeholder': 'Escribe una pregunta…',
+  'chat.send': 'Enviar',
+  'chat.close': 'Cerrar chat',
+  'chat.disclaimer': 'Respuestas generadas por IA. ¿Prefieres a una persona?',
+  'chat.email': 'Escribir a Deiby',
+  'chat.offline':
+    'Ahora mismo estoy sin conexión. La forma más rápida de contactar a Deiby es por email.',
+  'chat.q1': '¿En qué está trabajando Deiby ahora?',
+  'chat.q2': '¿Qué experiencia tiene con Angular y .NET?',
+  'chat.q3': '¿Está abierto a nuevos roles?',
+  'palette.open': 'Abrir paleta de comandos',
+  'palette.placeholder': 'Escribe un comando o busca…',
+  'palette.empty': 'Sin resultados',
+  'palette.goTo': 'Ir a',
+  'palette.langEn': 'Cambiar a inglés',
+  'palette.langFr': 'Cambiar a francés',
+  'palette.langEs': 'Cambiar a español',
+  'palette.theme': 'Cambiar tema claro / oscuro',
+  'palette.copyEmail': 'Copiar email',
+  'palette.copied': '¡Copiado!',
+  'palette.github': 'Abrir GitHub',
+  'palette.linkedin': 'Abrir LinkedIn',
+  'palette.langgrade': 'Visitar LangGrade',
+  'palette.calendly': 'Agendar una llamada',
+  'cv.download': 'Descargar CV',
+  'cv.profile': 'Perfil',
+  'cv.experience': 'Experiencia',
+  'cv.projects': 'Proyectos destacados',
+  'cv.skills': 'Habilidades',
+  'cv.education': 'Formación',
+  'cv.languages': 'Idiomas',
   'contact.label': 'Contacto',
   'contact.title': 'Construyamos algo que perdure.',
   'contact.body':
