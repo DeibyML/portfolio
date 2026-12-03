@@ -43,3 +43,8 @@ __screenshots__/
 .DS_Store
 Thumbs.db
 .claude/
+
+# Cloudflare / tooling scratch
+.wrangler/
+.superpowers/
+.playwright-mcp/
