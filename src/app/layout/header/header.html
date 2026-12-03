@@ -13,6 +13,15 @@
       }
     </nav>
 
+    <button
+      type="button"
+      class="kbd mono desktop-only"
+      (click)="ui.paletteOpen.set(true)"
+      [attr.aria-label]="i18n.t('palette.open')"
+      [title]="i18n.t('palette.open')"
+    >
+      {{ shortcut }}
+    </button>
     <app-lang-switcher class="desktop-only" />
     <app-theme-toggle />
 

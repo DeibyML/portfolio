@@ -13,11 +13,13 @@ import { UiState } from './core/ui-state';
 import { ChatLauncher } from './features/chat/chat-launcher';
 import { ChatPanel } from './features/chat/chat-panel';
 import { Cv } from './features/cv/cv';
+import { Palette } from './features/palette/palette';
 
 /** Single-page shell: fixed header, storytelling sections, footer. */
 @Component({
   selector: 'app-root',
   changeDetection: ChangeDetectionStrategy.OnPush,
+  host: { '(window:keydown)': 'onKeydown($event)' },
   imports: [
     Header,
     Hero,
@@ -31,6 +33,7 @@ import { Cv } from './features/cv/cv';
     Cv,
     ChatLauncher,
     ChatPanel,
+    Palette,
   ],
   template: `
     <a class="skip-link" href="#main">{{ i18n.t('a11y.skip') }}</a>
@@ -50,9 +53,20 @@ import { Cv } from './features/cv/cv';
     @defer (when ui.chatOpen()) {
       <app-chat-panel />
     }
+    @defer (when ui.paletteOpen()) {
+      <app-palette />
+    }
   `,
 })
 export class App {
   protected readonly i18n = inject(I18nService);
   protected readonly ui = inject(UiState);
+
+  /** ⌘K / Ctrl+K toggles the command palette from anywhere, text fields included. */
+  protected onKeydown(event: KeyboardEvent): void {
+    if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === 'k') {
+      event.preventDefault();
+      this.ui.paletteOpen.update((open) => !open);
+    }
+  }
 }
