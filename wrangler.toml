@@ -1,0 +1,8 @@
+# Cloudflare Worker "portfolio": serves the Angular build as static assets.
+# Workers Builds runs the build command then `npx wrangler deploy` on every push.
+name = "portfolio"
+compatibility_date = "2026-12-01"
+
+[assets]
+directory = "./dist/portfolio/browser"
+not_found_handling = "404-page"
