@@ -26,7 +26,7 @@ const STARTERS: TranslationKey[] = ['chat.q1', 'chat.q2', 'chat.q3'];
     'aria-labelledby': 'chat-title',
     '[class.open]': 'ui.chatOpen()',
     '[attr.aria-hidden]': '!ui.chatOpen()',
-    '(document:keydown.escape)': 'ui.chatOpen() && close()',
+    '(document:keydown.escape)': 'onEscape()',
     '(keydown.tab)': 'trapFocus($event)',
     '(keydown.shift.tab)': 'trapFocus($event)',
   },
@@ -323,6 +323,9 @@ export class ChatPanel {
         throw new Error(`chat: HTTP ${res.status}`);
       }
       await this.stream(res.body);
+      if (!this.messages().at(-1)?.content.trim()) {
+        throw new Error('chat: empty answer');
+      }
     } catch {
       this.failed.set(true);
     } finally {
@@ -354,6 +357,14 @@ export class ChatPanel {
       if (parsed.done) {
         return;
       }
+    }
+  }
+
+  /** Returns nothing on purpose: a `false` result would make Angular preventDefault the key. */
+  protected onEscape(): void {
+    // Escape belongs to the palette while it is open on top of the chat.
+    if (this.ui.chatOpen() && !this.ui.paletteOpen()) {
+      this.close();
     }
   }
 

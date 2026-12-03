@@ -148,4 +148,29 @@ describe('ChatPanel', () => {
     });
     expect(el.querySelector('.msg.assistant .text')?.textContent).toBe('Hi');
   });
+
+  it('shows the offline message when the stream ends without any text', async () => {
+    fetchMock.mockResolvedValue(sse());
+    const { fixture, el } = await render();
+
+    el.querySelector<HTMLButtonElement>('.chip')!.click();
+    await vi.waitFor(async () => {
+      await fixture.whenStable();
+      expect(el.textContent).toContain(TRANSLATIONS.en['chat.offline']);
+    });
+  });
+
+  it('leaves the chat open when Escape closes the command palette', async () => {
+    const ui = TestBed.inject(UiState);
+    ui.chatOpen.set(true);
+    ui.paletteOpen.set(true);
+    await render();
+
+    const esc = new KeyboardEvent('keydown', { key: 'Escape', bubbles: true, cancelable: true });
+    document.body.dispatchEvent(esc);
+
+    expect(ui.chatOpen()).toBe(true);
+    // The palette's native <dialog> must still receive its Escape.
+    expect(esc.defaultPrevented).toBe(false);
+  });
 });
